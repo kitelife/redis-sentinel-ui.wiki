@@ -35,6 +35,7 @@
 | Params | Type | Options | Desp |
 | :--- | :--- | :--- | :--- |
 | `name` | **String** | "connected_client","used_memory" | 指标名称，分别表示**当前客户端连接数**、**当前占用内存** |
+| `server` | **String** | - | 目标服务器地址 |
 | `begin_time` | **String** | - | 开始时间（时间戳） |
 | `end_time` | **String** | - | 结束时间（时间戳） |
 
