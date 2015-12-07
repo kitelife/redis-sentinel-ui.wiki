@@ -1,18 +1,50 @@
-## Redis命令执行接口
+# 1 `/cmd`
 
-- URL：`/cmd`
-- 请求方式：POST
-- 请求参数：
-  - cmd：Redis命令名称
-  - params：命令参数，多个参数以空格分隔
-- 响应数据：JSON字符串
+## 1.1 定义
 
-## Redis服务器指标统计数据
+| APIs | Method | Desp |
+| :--- | :---   | :--- |
+| `/cmd` | **POST** | Redis命令执行接口 |
 
-- URL：`/stat`
-- 请求方式：GET
-- 请求参数：
-  - name：指标名称 - connected_client（当前客户端连接数）、used_memory（当前占用的内存）
-  - begin_time：开始时间（时间戳）
-  - end_time：结束时间（时间戳）
-- 响应数据：JSON字符串（对象数据），每个对象包含两个字段：`value`和`created_time`
+## 1.2 参数说明
+
+| Params | Type | Desp |
+| :--- | :--- | :--- |
+| `cmd` | **String** | Redis命令名称 |
+| `params` | **String** | 执行命令的参数，多个参数以空格链接 |
+
+## 1.3 返回
+
+```json
+{
+    "data": {}
+}
+```
+
+
+# 2 `/stat`
+
+## 2.1 定义
+
+| APIs | Method | Desp |
+| :--- | :---   | :--- |
+| `/stat` | **GET** | Redis服务器指标统计数据 |
+
+## 2.2 参数说明
+
+| Params | Type | Options | Desp |
+| :--- | :--- | :--- | :--- |
+| `name` | **String** | "connected_client","used_memory" | 指标名称，分别表示**当前客户端连接数**、**当前占用内存** |
+| `begin_time` | **String** | - | 开始时间（时间戳） |
+| `end_time` | **String** | - | 结束时间（时间戳） |
+
+## 2.3 返回
+
+```json
+{
+    "data": [{
+        "value": "xx",
+        "created_time": "xx"
+    }]
+}
+```
