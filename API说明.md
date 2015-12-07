@@ -11,7 +11,7 @@
 | Params | Type | Desp |
 | :--- | :--- | :--- |
 | `cmd` | **String** | Redis命令名称 |
-| `params` | **String** | 执行命令的参数，多个参数以空格链接 |
+| `params` | **String** | 执行命令的参数，多个参数以**空格**链接 |
 
 ## 1.3 返回
 
